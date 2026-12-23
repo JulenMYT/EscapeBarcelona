@@ -20,5 +20,8 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/01_Scenes/Rooms/Room4.unity
     guid: 3de9e6f22f9e1c44ea8789c82183ffd8
+  - enabled: 1
+    path: Assets/01_Scenes/Rooms/SagradaFamilia.unity
+    guid: 4008ad63f79af4044b1b287d241ec876
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}

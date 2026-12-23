@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.Rendering;
 
 /// <summary>
 /// Objet cliquable du décor. Les clics et le survol passent par l'EventSystem
@@ -15,6 +16,9 @@ public class Interaction : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 
     private SpriteRenderer spriteRenderer;
 
+    // Pour les objets faits de plusieurs éléments (ex. les flèches) : le groupe change de calque en bloc.
+    private SortingGroup sortingGroup;
+
     private static Material outlineMaterial;
     private Material defaultMaterial;
 
@@ -26,6 +30,7 @@ public class Interaction : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     private void Awake()
     {
         spriteRenderer = GetComponent<SpriteRenderer>();
+        sortingGroup = GetComponent<SortingGroup>();
 
         if (spriteRenderer != null)
         {
@@ -35,6 +40,9 @@ public class Interaction : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
             if (outlineMaterial == null)
                 outlineMaterial = Resources.Load<Material>("Materials/Outline");
         }
+
+        if (sortingGroup != null)
+            defaultSortingLayer = sortingGroup.sortingLayerName;
 
         AwakeInitialize();
     }
@@ -68,18 +76,20 @@ public class Interaction : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 
     public void Highlight()
     {
-        if (spriteRenderer == null)
-            return;
-
-        spriteRenderer.sortingLayerName = "Highlight";
+        SetSortingLayer("Highlight");
     }
 
     public void RemoveHighlight()
     {
-        if (spriteRenderer == null)
-            return;
+        SetSortingLayer(defaultSortingLayer);
+    }
 
-        spriteRenderer.sortingLayerName = defaultSortingLayer;
+    private void SetSortingLayer(string layerName)
+    {
+        if (sortingGroup != null)
+            sortingGroup.sortingLayerName = layerName;
+        else if (spriteRenderer != null)
+            spriteRenderer.sortingLayerName = layerName;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -113,6 +123,11 @@ public class Interaction : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
     {
     }
 
+    /// <summary>Appelé quand l'objet cliquable commence ou cesse d'être survolé.</summary>
+    protected virtual void OnHoverChanged(bool hovered)
+    {
+    }
+
     /// <summary>
     /// Met à jour le contour et le curseur selon le survol et l'état actuel
     /// (verrouillage, inspection, conditions). Appelé aussi quand l'état de
@@ -129,6 +144,8 @@ public class Interaction : MonoBehaviour, IPointerClickHandler, IPointerEnterHan
 
         if (spriteRenderer != null && outlineMaterial != null)
             spriteRenderer.sharedMaterial = shouldOutline ? outlineMaterial : defaultMaterial;
+
+        OnHoverChanged(shouldOutline);
 
         ServiceLocator.Get<InteractionManager>()?.SetHovered(this, shouldOutline);
     }
