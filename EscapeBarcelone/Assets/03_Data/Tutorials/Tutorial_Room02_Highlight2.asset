@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Tutorial_Room02_Highlight2
   m_EditorClassIdentifier: Assembly-CSharp::Tutorial
   tutorialLines:
-  - text: Algunos objetos tienen varios elementos; intenta hacer clic en esta foto
-      para ampliarla !
+  - text: "Algunos objetos tienen varios elementos. \xA1Intenta hacer clic en esta foto
+      para ampliarla!"
     waitForInteraction: 1
   textPos: 100
