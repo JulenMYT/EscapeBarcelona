@@ -1857,7 +1857,7 @@ GameObject:
   m_Component:
   - component: {fileID: 746955316}
   - component: {fileID: 746955318}
-  - component: {fileID: 746955317}
+  - component: {fileID: 746955319}
   m_Layer: 5
   m_Name: BackgroundDialogueText
   m_TagString: Untagged
@@ -1886,36 +1886,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 12}
   m_SizeDelta: {x: -200, y: 300}
   m_Pivot: {x: 0.5, y: 0}
---- !u!114 &746955317
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 746955315}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 3cb4477573a8ab04a8357f74f1e783e1, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &746955318
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1924,6 +1894,115 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 746955315}
   m_CullTransparentMesh: 1
+--- !u!114 &746955319
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 746955315}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 611d9a74ec8405d4996a2f3650c5ff5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrganicFrame
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  designSize: {x: 1720, y: 300}
+  outline:
+  - {x: 70, y: 288}
+  - {x: 38, y: 262}
+  - {x: 34, y: 205}
+  - {x: 52, y: 140}
+  - {x: 98, y: 88}
+  - {x: 190, y: 72}
+  - {x: 330, y: 86}
+  - {x: 560, y: 102}
+  - {x: 850, y: 106}
+  - {x: 1130, y: 98}
+  - {x: 1330, y: 72}
+  - {x: 1480, y: 34}
+  - {x: 1590, y: 26}
+  - {x: 1664, y: 62}
+  - {x: 1688, y: 130}
+  - {x: 1690, y: 206}
+  - {x: 1684, y: 258}
+  - {x: 1648, y: 288}
+  - {x: 1400, y: 282}
+  - {x: 1120, y: 287}
+  - {x: 870, y: 290}
+  - {x: 560, y: 284}
+  - {x: 300, y: 289}
+  frameThickness: {x: 15, y: 20}
+  inkWidth: 3
+  vines:
+  - points:
+    - {x: 1330, y: 82}
+    - {x: 1420, y: 68}
+    - {x: 1500, y: 56}
+    - {x: 1570, y: 60}
+    - {x: 1606.9, y: 64.6}
+    - {x: 1629.8, y: 71.3}
+    - {x: 1643.6, y: 88.1}
+    - {x: 1644.8, y: 108.2}
+    - {x: 1634.8, y: 123.9}
+    - {x: 1618.7, y: 130.2}
+    - {x: 1603.4, y: 126.1}
+    - {x: 1594.2, y: 114.6}
+    - {x: 1593.7, y: 101.2}
+    - {x: 1600.6, y: 91.2}
+    - {x: 1611, y: 87.6}
+    - {x: 1620.4, y: 90.7}
+    - {x: 1625.4, y: 97.8}
+    - {x: 1625.1, y: 105.5}
+    - {x: 1620.8, y: 110.5}
+    - {x: 1615.4, y: 111.6}
+    - {x: 1611.4, y: 109.4}
+    width: {x: 1.2, y: 4.6}
+  - points:
+    - {x: 330, y: 281}
+    - {x: 230, y: 276}
+    - {x: 150, y: 274}
+    - {x: 94, y: 262}
+    - {x: 70.3, y: 250.4}
+    - {x: 57.4, y: 236.3}
+    - {x: 55.7, y: 219.3}
+    - {x: 64.3, y: 206.2}
+    - {x: 77.9, y: 201.9}
+    - {x: 89.9, y: 206.6}
+    - {x: 95.7, y: 216.7}
+    - {x: 93.9, y: 227.1}
+    - {x: 86.7, y: 233.2}
+    - {x: 78.5, y: 233.3}
+    - {x: 72.9, y: 228.7}
+    - {x: 71.9, y: 222.7}
+    - {x: 74.6, y: 218.3}
+    - {x: 78.5, y: 217.2}
+    width: {x: 1.2, y: 3.8}
+  divider:
+    points:
+    - {x: 1200, y: 97}
+    - {x: 1262, y: 98}
+    - {x: 1335, y: 102}
+    - {x: 1404, y: 130}
+    - {x: 1434, y: 182}
+    - {x: 1438, y: 236}
+    - {x: 1466, y: 275}
+    width: {x: 1.5, y: 5.5}
+  velvetTop: {r: 0.96, g: 0.38, b: 0.11, a: 1}
+  velvetBottom: {r: 0.66, g: 0.12, b: 0.04, a: 1}
+  fillTop: {r: 0.97, g: 0.92, b: 0.8, a: 1}
+  fillBottom: {r: 0.95, g: 0.84, b: 0.64, a: 1}
+  woodDark: {r: 0.48, g: 0.25, b: 0.07, a: 1}
+  woodLight: {r: 0.88, g: 0.6, b: 0.2, a: 1}
+  highlight: {r: 1, g: 0.83, b: 0.47, a: 1}
+  ink: {r: 0.09, g: 0.07, b: 0.05, a: 1}
 --- !u!1 &820849767
 GameObject:
   m_ObjectHideFlags: 0
@@ -4292,7 +4371,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1745803393}
   - component: {fileID: 1745803395}
-  - component: {fileID: 1745803394}
+  - component: {fileID: 1745803396}
   m_Layer: 5
   m_Name: BackgroundSpeakerName
   m_TagString: Untagged
@@ -4320,36 +4399,6 @@ RectTransform:
   m_AnchoredPosition: {x: 170, y: 240}
   m_SizeDelta: {x: 240, y: 96}
   m_Pivot: {x: 0, y: 0.5}
---- !u!114 &1745803394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1745803392}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: aef344100e7c79e40a9eca0fca512ee7, type: 3}
-  m_Type: 1
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
 --- !u!222 &1745803395
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -4358,6 +4407,56 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1745803392}
   m_CullTransparentMesh: 1
+--- !u!114 &1745803396
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1745803392}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 611d9a74ec8405d4996a2f3650c5ff5a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::OrganicFrame
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  designSize: {x: 300, y: 96}
+  outline:
+  - {x: 30, y: 80}
+  - {x: 12, y: 56}
+  - {x: 20, y: 26}
+  - {x: 52, y: 12}
+  - {x: 80, y: 11}
+  - {x: 220, y: 11}
+  - {x: 246, y: 14}
+  - {x: 272, y: 30}
+  - {x: 286, y: 56}
+  - {x: 268, y: 78}
+  - {x: 236, y: 84}
+  - {x: 215, y: 84}
+  - {x: 80, y: 84}
+  - {x: 54, y: 85}
+  frameThickness: {x: 9, y: 9}
+  inkWidth: 2.4
+  vines: []
+  divider:
+    points: []
+    width: {x: 1.2, y: 4.5}
+  velvetTop: {r: 0.96, g: 0.38, b: 0.11, a: 1}
+  velvetBottom: {r: 0.66, g: 0.12, b: 0.04, a: 1}
+  fillTop: {r: 0.95686275, g: 0.3764706, b: 0.10980392, a: 1}
+  fillBottom: {r: 0.65882355, g: 0.11764706, b: 0.043137256, a: 1}
+  woodDark: {r: 0.48, g: 0.25, b: 0.07, a: 1}
+  woodLight: {r: 0.88, g: 0.6, b: 0.2, a: 1}
+  highlight: {r: 1, g: 0.83, b: 0.47, a: 1}
+  ink: {r: 0.09, g: 0.07, b: 0.05, a: 1}
 --- !u!114 &1775764780
 MonoBehaviour:
   m_ObjectHideFlags: 0
