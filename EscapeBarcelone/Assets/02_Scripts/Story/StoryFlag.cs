@@ -2,7 +2,7 @@
 // Chaque flag a donc une valeur fixe :
 //  - ne JAMAIS changer la valeur d'un flag existant ;
 //  - ne JAMAIS réutiliser la valeur d'un flag supprimé ;
-//  - un nouveau flag prend la prochaine valeur libre (ici : 9), où qu'il soit placé dans la liste.
+//  - un nouveau flag prend la prochaine valeur libre (ici : 10), où qu'il soit placé dans la liste.
 // Sinon toutes les conditions et cutscenes déjà réglées dans les scènes pointent
 // silencieusement vers le mauvais flag.
 public enum StoryFlag
@@ -27,5 +27,8 @@ public enum StoryFlag
     HasCompass = 7,
     HasBook = 8,
 
-    // Prochaine valeur libre : 9
+    // Sagrada Familia
+    SagradaFamiliaIntroSeen = 9,
+
+    // Prochaine valeur libre : 10
 }
