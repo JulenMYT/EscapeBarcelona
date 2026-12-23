@@ -14,10 +14,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CrosswordData
   words:
   - word: MEDITERRANEO
-    hint: tipo de clima en barcelona
+    hint: tipo de clima en Barcelona
     originPosition: {x: 0, y: 0}
     isDown: 0
-  - word: ESPANA
+  - word: "ESPA\xD1A"
     hint: "Pa\xEDs al que pertenece Barcelona"
     originPosition: {x: 1, y: 0}
     isDown: 1
@@ -47,15 +47,15 @@ MonoBehaviour:
     originPosition: {x: 3, y: -5}
     isDown: 1
   - word: NORESTE
-    hint: "zona de localizaci\xF3n de b."
+    hint: "zona de localizaci\xF3n de Barcelona"
     originPosition: {x: 3, y: -3}
     isDown: 0
   - word: VERANOS
-    hint: "son c\xE1lidos y h\xFAmedos en barcelona"
+    hint: "son c\xE1lidos y h\xFAmedos en Barcelona"
     originPosition: {x: 1, y: 10}
     isDown: 0
   - word: TURISTICA
-    hint: Que cuenta muchos turistas
+    hint: Que cuenta con muchos turistas
     originPosition: {x: 4, y: 2}
     isDown: 1
   - word: CIUDAD

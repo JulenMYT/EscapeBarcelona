@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   dialogueLines:
   - speakerName: Julen
-    lineText: "Tiens, on dirais que Mathis Rogeot a laiss\xE9 des notes dans ce guide,\n
+    lineText: "Tiens, on dirait que Mathis Rogeot a laiss\xE9 des notes dans ce guide,\n
       je vais essayer de les compl\xE9ter !"
     voiceClip: {fileID: 0}

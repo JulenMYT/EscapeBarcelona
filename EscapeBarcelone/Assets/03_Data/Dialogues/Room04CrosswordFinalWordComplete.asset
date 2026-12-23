@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   dialogueLines:
   - speakerName: Julen
-    lineText: "\xE7a a l\u2019air de correspondre, je peux peut-\xEAtre utiliser
+    lineText: "\xC7a a l\u2019air de correspondre, je peux peut-\xEAtre utiliser
       la boussole \navec ces instructions !"
     voiceClip: {fileID: 0}
