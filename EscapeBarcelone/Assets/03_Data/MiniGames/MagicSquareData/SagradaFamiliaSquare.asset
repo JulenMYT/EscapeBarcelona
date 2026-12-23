@@ -13,32 +13,3 @@ MonoBehaviour:
   m_Name: SagradaFamiliaSquare
   m_EditorClassIdentifier: Assembly-CSharp::MagicSquareData
   solution: 010000000e0000000e000000040000000b000000070000000600000009000000080000000a0000000a000000050000000d00000002000000030000000f000000
-  names:
-  - number: 1
-    spanish: uno
-  - number: 2
-    spanish: dos
-  - number: 3
-    spanish: tres
-  - number: 4
-    spanish: cuatro
-  - number: 5
-    spanish: cinco
-  - number: 6
-    spanish: seis
-  - number: 7
-    spanish: siete
-  - number: 8
-    spanish: ocho
-  - number: 9
-    spanish: nueve
-  - number: 10
-    spanish: diez
-  - number: 11
-    spanish: once
-  - number: 13
-    spanish: trece
-  - number: 14
-    spanish: catorce
-  - number: 15
-    spanish: quince

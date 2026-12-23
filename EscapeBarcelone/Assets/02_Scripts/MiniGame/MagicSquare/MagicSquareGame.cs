@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using TMPro;
 using UnityEngine;
 
 /// <summary>
@@ -21,9 +20,6 @@ public class MagicSquareGame : MiniGame
     [Tooltip("Distance maximale (locale) entre une pierre lâchée et une case.")]
     [SerializeField] private float snapDistance = 0.8f;
 
-    [Tooltip("Affiche le nom espagnol de la pierre tenue. Optionnel.")]
-    [SerializeField] private TMP_Text numberNameText;
-
     [Header("Retour visuel")]
     [SerializeField] private Color wrongColor = new(0.85f, 0.25f, 0.15f);
     [SerializeField] private Color solvedColor = new(1f, 0.83f, 0.45f);
@@ -43,8 +39,6 @@ public class MagicSquareGame : MiniGame
             if (stone.IsFixed)
                 placed[NearestSlot(stone.transform.localPosition)] = stone;
         }
-
-        ShowName(string.Empty);
     }
 
     protected override void OnDisable()
@@ -52,8 +46,6 @@ public class MagicSquareGame : MiniGame
         base.OnDisable();
 
         wrongRoutine = null;
-        ShowName(string.Empty);
-
         if (!isSolved)
             TintAll(Color.white, 0f);
 
@@ -78,15 +70,11 @@ public class MagicSquareGame : MiniGame
 
         if (slot >= 0)
             placed[slot] = null;
-
-        ShowName(data.GetName(stone.Number));
     }
 
     /// <summary>Pierre lâchée : dans la case la plus proche si possible, sinon retour au sol.</summary>
     public void ReleaseStone(MagicStone stone, Vector3 localPosition, bool canPlace)
     {
-        ShowName(string.Empty);
-
         int slot = canPlace ? NearestSlot(localPosition) : -1;
 
         if (slot < 0 || (placed[slot] != null && placed[slot].IsFixed))
@@ -216,11 +204,5 @@ public class MagicSquareGame : MiniGame
     {
         foreach (MagicStone stone in stones)
             stone.Tint(color, amount);
-    }
-
-    private void ShowName(string spanishName)
-    {
-        if (numberNameText != null)
-            numberNameText.text = spanishName;
     }
 }
