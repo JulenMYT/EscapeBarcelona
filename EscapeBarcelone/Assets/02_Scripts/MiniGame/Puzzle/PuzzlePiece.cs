@@ -12,7 +12,13 @@ public class PuzzlePiece : MonoBehaviour, IPointerDownHandler, IInitializePotent
     [SerializeField] private BoxCollider2D boxCollider;
 
     public Vector2Int GridPosition { get; private set; }
-    public Vector2 Size { get; private set; }
+
+    /// <summary>
+    /// Taille de la pièce à l'écran. Calculée à chaque fois : le puzzle est généré pendant
+    /// le zoom d'ouverture du gros plan, une taille mesurée à ce moment-là serait trop petite.
+    /// </summary>
+    public Vector2 Size => Vector2.Scale(spriteRenderer.sprite.bounds.size, transform.lossyScale);
+
     private Bounds shuffleArea;
 
     private PuzzleConnectionManager connectionManager;
@@ -35,8 +41,8 @@ public class PuzzlePiece : MonoBehaviour, IPointerDownHandler, IInitializePotent
 
     private void SetupCollider()
     {
-        Size = spriteRenderer.bounds.size;
-        boxCollider.size = Size;
+        // Taille locale : le collider suit ensuite l'échelle de l'objet.
+        boxCollider.size = spriteRenderer.sprite.bounds.size;
     }
 
     public void OnPointerDown(PointerEventData eventData)
