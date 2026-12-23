@@ -8,6 +8,8 @@ public class PuzzleMiniGame : MiniGame
     [SerializeField] private int pieceMissing = 0;
     [SerializeField] private int piecesSortingOrder = 11;
 
+    [SerializeField] private PuzzleTearSettings tearSettings = new();
+
     [SerializeField] private PuzzlePiece piecePrefab;
     [SerializeField] private Transform piecesParent;
 
@@ -26,7 +28,7 @@ public class PuzzleMiniGame : MiniGame
     private void Awake()
     {
         connectionManager = new PuzzleConnectionManager();
-        pieceGenerator = new PuzzlePieceGenerator(piecePrefab, piecesParent, connectionManager);
+        pieceGenerator = new PuzzlePieceGenerator(piecePrefab, piecesParent, connectionManager, tearSettings);
         shuffleManager = new PuzzleShuffle(shuffleArea.bounds, centerHole.bounds, piecesParent.worldToLocalMatrix);
         hidePiece = new PuzzleHidePiece();
     }
