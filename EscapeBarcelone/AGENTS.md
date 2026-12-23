@@ -58,6 +58,8 @@ mini-jeux. Textes en français et en espagnol. Unity 6 (6000.4), URP 2D.
 - Répondre en français, simplement. Commentaires du code en français.
 - Travailler sur une branche créée depuis `dev`, jamais directement sur `main`.
   Petits commits clairs, un sujet par commit.
+- Projet solo : pas de pull request, la branche est fusionnée directement dans `dev`
+  quand Julen le demande.
 - Dire ce qui va être changé avant une modification importante, et ne pas
   élargir la demande sans accord.
 - Avant de déclarer une tâche finie : attendre la fin de la compilation,
