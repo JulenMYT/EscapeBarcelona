@@ -13,7 +13,7 @@ public class WordHuntManager : MonoBehaviour
     [SerializeField] private WordHuntView view;
 
     [Tooltip("Temps pendant lequel la sélection reste affichée avant le départ (secondes).")]
-    [SerializeField] private float delayBeforeTravel = 0.6f;
+    [SerializeField] private float delayBeforeTravel = 0.3f;
 
     private bool isTravelling;
 
@@ -42,7 +42,7 @@ public class WordHuntManager : MonoBehaviour
 
         if (destination == null)
         {
-            view.HideSelection();
+            view.PlayWrong();
             return;
         }
 
@@ -89,6 +89,8 @@ public class WordHuntManager : MonoBehaviour
         // Plus aucune entrée du joueur, comme pendant une cutscene (sauf avancer le dialogue).
         CutsceneDirector director = CutsceneDirector.Instance;
         director.Hold(this);
+
+        yield return view.PlayFound(destination.word);
 
         // On laisse le joueur voir sa sélection un instant.
         yield return new WaitForSecondsRealtime(delayBeforeTravel);
