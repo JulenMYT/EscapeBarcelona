@@ -12788,7 +12788,7 @@ MonoBehaviour:
   - {fileID: 1775968771}
   - {fileID: 979237018}
   snapDistance: 0.8
-  wrongDialogue: {fileID: 0}
+  wrongDialogue: {fileID: 11400000, guid: a9d325ef773babd46b4b756136e930f6, type: 2}
   wrongColor: {r: 0.85, g: 0.25, b: 0.15, a: 1}
   solvedColor: {r: 1, g: 0.83, b: 0.45, a: 1}
   feedbackDuration: 0.6
