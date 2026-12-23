@@ -99,6 +99,14 @@ public class InspectionHandler : MonoBehaviour
 
     public void Inspect(GameObject detailedView)
     {
+        // Déjà ouvert (ex. mots croisés rouverts depuis le carnet) : l'empiler deux fois
+        // laisserait un écran sombre vide après la première fermeture.
+        foreach (InspectionEntry opened in inspectionStack)
+        {
+            if (opened.view == detailedView)
+                return;
+        }
+
         bool isFirst = inspectionStack.Count == 0;
 
         InspectionEntry entry = new InspectionEntry
