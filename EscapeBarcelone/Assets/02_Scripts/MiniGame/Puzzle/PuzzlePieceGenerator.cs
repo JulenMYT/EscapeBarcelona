@@ -67,7 +67,8 @@ public class PuzzlePieceGenerator
     private void CreateGroup(PuzzlePiece piece)
     {
         GameObject groupObject = new GameObject("Puzzle Group");
-        groupObject.transform.SetParent(piecesParent);
+        // false : échelle locale à 1, même si le puzzle est généré pendant le zoom d'ouverture.
+        groupObject.transform.SetParent(piecesParent, false);
 
         PuzzlePieceGroup group = groupObject.AddComponent<PuzzlePieceGroup>();
         group.AddPiece(piece);

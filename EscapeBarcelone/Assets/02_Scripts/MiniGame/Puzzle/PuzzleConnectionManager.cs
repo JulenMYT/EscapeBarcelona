@@ -196,7 +196,7 @@ public class PuzzleConnectionManager
         if (targetGroup != null)
         {
             Vector3 saved = groupState.position;
-            targetGroup.transform.position = new Vector3(saved.x, saved.y, targetGroup.transform.position.z);
+            targetGroup.transform.localPosition = new Vector3(saved.x, saved.y, targetGroup.transform.localPosition.z);
             UpdateBorders(targetGroup);
         }
     }

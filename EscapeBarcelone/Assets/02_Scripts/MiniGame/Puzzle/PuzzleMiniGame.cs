@@ -27,7 +27,7 @@ public class PuzzleMiniGame : MiniGame
     {
         connectionManager = new PuzzleConnectionManager();
         pieceGenerator = new PuzzlePieceGenerator(piecePrefab, piecesParent, connectionManager);
-        shuffleManager = new PuzzleShuffle(shuffleArea.bounds, centerHole.bounds);
+        shuffleManager = new PuzzleShuffle(shuffleArea.bounds, centerHole.bounds, piecesParent.worldToLocalMatrix);
         hidePiece = new PuzzleHidePiece();
     }
 
@@ -137,7 +137,7 @@ public class PuzzleMiniGame : MiniGame
 
             PuzzleState.PuzzleGroupState groupState = new PuzzleState.PuzzleGroupState
             {
-                position = group.transform.position
+                position = group.transform.localPosition
             };
 
             foreach (PuzzlePiece piece in group.Pieces)
@@ -166,6 +166,7 @@ public class PuzzleState
     [System.Serializable]
     public class PuzzleGroupState
     {
+        /// <summary>Position dans le puzzle (locale), pour ne pas dépendre du zoom d'ouverture.</summary>
         public Vector3 position;
         public List<Vector2Int> pieces = new();
     }

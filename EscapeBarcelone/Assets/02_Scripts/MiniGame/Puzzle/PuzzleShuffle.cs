@@ -7,8 +7,12 @@ public class PuzzleShuffle
     private readonly Bounds centerHole;
     private readonly Vector2 bandSize;
 
-    public PuzzleShuffle(Bounds shuffleArea, Bounds centerHole)
+    // Monde → puzzle, relevé à taille réelle (avant le zoom d'ouverture), comme les zones.
+    private readonly Matrix4x4 worldToPuzzle;
+
+    public PuzzleShuffle(Bounds shuffleArea, Bounds centerHole, Matrix4x4 worldToPuzzle)
     {
+        this.worldToPuzzle = worldToPuzzle;
         this.shuffleArea = shuffleArea;
         this.centerHole = centerHole;
         bandSize = GetBandSize(shuffleArea, centerHole);
@@ -22,7 +26,7 @@ public class PuzzleShuffle
 
         for (int i = 0; i < groups.Count; i++)
         {
-            groups[i].transform.position = positions[i];
+            groups[i].transform.localPosition = worldToPuzzle.MultiplyPoint3x4(positions[i]);
         }
     }
 
