@@ -17,7 +17,13 @@ public class PuzzlePiece : MonoBehaviour, IPointerDownHandler, IInitializePotent
     /// Taille de la pièce à l'écran. Calculée à chaque fois : le puzzle est généré pendant
     /// le zoom d'ouverture du gros plan, une taille mesurée à ce moment-là serait trop petite.
     /// </summary>
-    public Vector2 Size => Vector2.Scale(spriteRenderer.sprite.bounds.size, transform.lossyScale);
+    public Vector2 Size => Vector2.Scale(cellSize, transform.lossyScale);
+
+    // Taille de la case, sans les bords déchirés qui dépassent.
+    private Vector2 cellSize;
+
+    // Juste derrière la pièce, mais devant le groupe suivant (voir DepthStep dans PuzzleConnectionManager).
+    private const float PaperDepth = 0.004f;
 
     private Bounds shuffleArea;
 
@@ -28,9 +34,10 @@ public class PuzzlePiece : MonoBehaviour, IPointerDownHandler, IInitializePotent
     private Vector3 dragOffset;
     private bool isDragging;
 
-    public void Initialize(Sprite pieceSprite, Vector2Int gridPosition, PuzzleConnectionManager connectionManager, int sortingOrder, Bounds shuffleArea)
+    public void Initialize(Sprite pieceSprite, Vector2 cellSize, Vector2Int gridPosition, PuzzleConnectionManager connectionManager, int sortingOrder, Bounds shuffleArea)
     {
         spriteRenderer.sprite = pieceSprite;
+        this.cellSize = cellSize;
         spriteRenderer.sortingOrder = sortingOrder;
         GridPosition = gridPosition;
         this.connectionManager = connectionManager;
@@ -39,10 +46,25 @@ public class PuzzlePiece : MonoBehaviour, IPointerDownHandler, IInitializePotent
         SetupCollider();
     }
 
+    /// <summary>Ajoute le papier blanc visible le long des déchirures.</summary>
+    public void AddPaper(Sprite paperSprite, Color color)
+    {
+        GameObject paper = new GameObject("Paper");
+        paper.transform.SetParent(transform, false);
+        paper.transform.localPosition = new Vector3(0f, 0f, PaperDepth);
+
+        SpriteRenderer paperRenderer = paper.AddComponent<SpriteRenderer>();
+        paperRenderer.sprite = paperSprite;
+        paperRenderer.color = color;
+        paperRenderer.sharedMaterial = spriteRenderer.sharedMaterial;
+        paperRenderer.sortingLayerID = spriteRenderer.sortingLayerID;
+        paperRenderer.sortingOrder = spriteRenderer.sortingOrder;
+    }
+
     private void SetupCollider()
     {
         // Taille locale : le collider suit ensuite l'échelle de l'objet.
-        boxCollider.size = spriteRenderer.sprite.bounds.size;
+        boxCollider.size = cellSize;
     }
 
     public void OnPointerDown(PointerEventData eventData)
