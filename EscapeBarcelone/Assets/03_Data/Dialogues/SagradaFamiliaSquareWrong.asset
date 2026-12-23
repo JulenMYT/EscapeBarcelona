@@ -14,6 +14,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Dialogue
   dialogueLines:
   - speakerName: Julen
-    lineText: "Hmm\u2026 \xE7a ne va pas. Et si j\u2019additionnais les cases rouges
-      du carnet ?"
+    lineText: "Hmm\u2026 \xE7a ne va pas."
     voiceClip: {fileID: 0}
