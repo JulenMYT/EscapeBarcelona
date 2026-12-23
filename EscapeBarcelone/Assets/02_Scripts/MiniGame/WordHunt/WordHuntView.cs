@@ -36,6 +36,10 @@ public class WordHuntView : MonoBehaviour
     private void OnDisable()
     {
         pointerAction.action.canceled -= HandlePointerUp;
+
+        // Boussole fermée pendant une sélection : on ne la reprend pas à la réouverture.
+        isSelecting = false;
+        HideSelection();
     }
 
     public void CreateGrid(WordHuntData data)
@@ -140,7 +144,9 @@ public class WordHuntView : MonoBehaviour
         Vector2 difference = endPosition - startPosition;
 
         selectionVisual.position = (startPosition + endPosition) * 0.5f;
-        selectionVisual.sizeDelta = new Vector2(difference.magnitude + grid.cellSize.x, grid.cellSize.y);
+        // Les positions sont en pixels de l'écran, la taille de la barre en unités du canvas.
+        float length = difference.magnitude / grid.transform.lossyScale.x;
+        selectionVisual.sizeDelta = new Vector2(length + grid.cellSize.x, grid.cellSize.y);
 
         selectionVisual.rotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(difference.y, difference.x) * Mathf.Rad2Deg);
     }

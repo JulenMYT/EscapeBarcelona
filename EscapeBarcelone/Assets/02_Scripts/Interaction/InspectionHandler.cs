@@ -81,6 +81,22 @@ public class InspectionHandler : MonoBehaviour
         SetupOverlayClick();
     }
 
+    private void Start()
+    {
+        // Carnet ou boussole ouvert par-dessus un gros plan : la croix se cache, puis revient.
+        if (ServiceLocator.TryGet(out Book book))
+        {
+            book.OnBookOpened += RefreshCloseButton;
+            book.OnBookClosed += RefreshCloseButton;
+        }
+
+        if (ServiceLocator.TryGet(out Compass compass))
+        {
+            compass.OnCompassOpened += RefreshCloseButton;
+            compass.OnCompassClosed += RefreshCloseButton;
+        }
+    }
+
     private void Update()
     {
         // canClose fait foi : une cutscene le met à faux, et ne le remet à vrai
@@ -126,7 +142,6 @@ public class InspectionHandler : MonoBehaviour
         {
             FitOverlayToCamera();
             darkBackground.SetActive(true);
-            closeButton.SetActive(CanPlayerClose);
             FadeOverlay(overlayAlpha, deactivateAtEnd: false);
         }
 
@@ -204,12 +219,14 @@ public class InspectionHandler : MonoBehaviour
 
     private void RefreshCloseButton()
     {
+        bool showButton = CanPlayerClose && !IsHudPanelOpen();
+
         // Pendant une cutscene, le bouton fermer n'est cliquable que s'il est autorisé ici
         // (sinon l'écran invisible du CutsceneDirector bloque le clic).
-        CutsceneDirector.SetUIPassthrough(closeButton, CanPlayerClose);
+        CutsceneDirector.SetUIPassthrough(closeButton, showButton);
 
         if (inspectionStack.Count > 0)
-            closeButton.SetActive(CanPlayerClose);
+            closeButton.SetActive(showButton);
     }
 
     private void CloseTop()
@@ -443,7 +460,7 @@ public class InspectionHandler : MonoBehaviour
 
     private void OnOverlayClicked(PointerEventData eventData)
     {
-        if (!IsInspecting || !CanPlayerClose)
+        if (!IsInspecting || !CanPlayerClose || IsHudPanelOpen())
             return;
 
         if (eventData.button != PointerEventData.InputButton.Left)
