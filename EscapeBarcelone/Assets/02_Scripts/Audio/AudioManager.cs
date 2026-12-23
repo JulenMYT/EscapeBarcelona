@@ -42,7 +42,8 @@ public class AudioManager : MonoBehaviour
         // Pas de musique demandée : on coupe proprement (au lieu de jouer un clip vide).
         if (data == null || data.soundClip == null)
         {
-            if (musicSource.clip != null)
+            // musicRoutine : une musique peut être en train de démarrer sans avoir encore de clip.
+            if (musicSource.clip != null || musicRoutine != null)
                 StopMusic(fadeTime);
 
             return;
