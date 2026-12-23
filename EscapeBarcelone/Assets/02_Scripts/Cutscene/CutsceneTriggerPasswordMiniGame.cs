@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 /// <summary>
@@ -24,7 +25,10 @@ public class CutsceneTriggerPasswordMiniGame : CutsceneTriggerMiniGame
     {
         // Retour dans la salle après la réussite : coffre directement ouvert, sans cutscene.
         if (miniGame.IsCompleted && !waitingForAnimation)
+        {
             anim.Play(OpenState, 0, 1f);
+            (miniGame as PasswordMiniGame)?.ShowSolved();
+        }
     }
 
     protected override void OnDisable()
@@ -45,6 +49,14 @@ public class CutsceneTriggerPasswordMiniGame : CutsceneTriggerMiniGame
 
         // Plus aucune entrée pendant l'animation : même blocage que pendant la cutscene.
         CutsceneDirector.Instance.Hold(this);
+
+        StartCoroutine(PlaySuccessThenOpen());
+    }
+
+    private IEnumerator PlaySuccessThenOpen()
+    {
+        if (miniGame is PasswordMiniGame password)
+            yield return password.PlaySuccess();
 
         anim.SetTrigger(OpenTrigger);
     }
