@@ -794,8 +794,6 @@ MonoBehaviour:
   duration: 0
   tutorial: {fileID: 11400000, guid: 550ad76add6d17d4eb473b474899fe0c, type: 2}
   item: 0
-  pulseScale: 1.2
-  pulseDuration: 0.9
 --- !u!1 &539048203
 GameObject:
   m_ObjectHideFlags: 0
@@ -2606,8 +2604,6 @@ GameObject:
   - component: {fileID: 2042554141}
   - component: {fileID: 2042554140}
   - component: {fileID: 2042554138}
-  - component: {fileID: 2042554147}
-  - component: {fileID: 2042554146}
   - component: {fileID: 2042554145}
   - component: {fileID: 2042554143}
   - component: {fileID: 2042554144}
@@ -2701,8 +2697,6 @@ MonoBehaviour:
   duration: 0
   tutorial: {fileID: 11400000, guid: 3bb8b273331bad04ea6edc56e9f684e0, type: 2}
   item: 1
-  pulseScale: 1.2
-  pulseDuration: 0.9
 --- !u!114 &2042554145
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2712,40 +2706,11 @@ MonoBehaviour:
   m_GameObject: {fileID: 2042554136}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abb5eb2cda4e6934281ef781fdbd8087, type: 3}
+  m_Script: {fileID: 11500000, guid: 6e80659cc4f6da74aaaf2014f71d6f0a, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CSE_InspectionCloseButton
+  m_EditorClassIdentifier: Assembly-CSharp::CSE_Close
   duration: 0
-  canClose: 0
---- !u!114 &2042554146
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2042554136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 437af8ac7871af4409a54f4328f54e0c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CSE_TutorialInspectionClose
-  duration: 0
-  tutorial: {fileID: 11400000, guid: 29f15744142542e4198a7937ff01a08a, type: 2}
-  expectedView: {fileID: 0}
---- !u!114 &2042554147
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2042554136}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abb5eb2cda4e6934281ef781fdbd8087, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CSE_InspectionCloseButton
-  duration: 0
-  canClose: 1
+  closeAll: 1
 --- !u!1 &2078110425
 GameObject:
   m_ObjectHideFlags: 0

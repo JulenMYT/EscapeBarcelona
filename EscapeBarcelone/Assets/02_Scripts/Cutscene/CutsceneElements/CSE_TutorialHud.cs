@@ -1,11 +1,13 @@
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 /// <summary>
-/// Tuto qui attend que le joueur ouvre le carnet ou la boussole avec son bouton du HUD.
-/// La ligne du tuto doit avoir « Wait For Interaction » coché. Le bouton pulse et devient
-/// le seul élément cliquable. À placer après le CSE_AddStoryFlag qui débloque l'objet :
-/// c'est lui qui fait apparaître le bouton.
+/// Équivalent de CSE_TutorialInteraction pour le HUD : attend que le joueur ouvre le carnet
+/// ou la boussole avec son bouton. Même présentation que les autres tutos : écran assombri,
+/// seul le bouton demandé reste clair et cliquable.
+/// La ligne du tuto doit avoir « Wait For Interaction » coché. À placer après le
+/// CSE_AddStoryFlag qui débloque l'objet : c'est lui qui fait apparaître le bouton.
 /// </summary>
 public class CSE_TutorialHud : CSE_Tutorial
 {
@@ -16,20 +18,19 @@ public class CSE_TutorialHud : CSE_Tutorial
         Compass = 1,
     }
 
-    [SerializeField] private HudItem item;
+    // L'écran sombre des tutos (noir à 80 %) passe derrière le HUD : on assombrit
+    // nous-mêmes l'autre bouton de la même façon.
+    private static readonly Color dimmedColor = new(0.2f, 0.2f, 0.2f, 1f);
 
-    [Header("Bouton mis en avant")]
-    [Tooltip("Taille maximale du bouton pendant la pulsation (1 = pas de pulsation).")]
-    [SerializeField] private float pulseScale = 1.2f;
-    [Tooltip("Durée d'une pulsation (secondes).")]
-    [SerializeField] private float pulseDuration = 0.9f;
+    [SerializeField] private HudItem item;
 
     private Book book;
     private Compass compass;
     private GameObject button;
-    private Vector3 buttonScale;
+    private Image otherImage;
+    private Color otherColor;
 
-    // Cutscene interrompue (salle déchargée) : le bouton est dans Bootstrap, on le remet en état.
+    // Cutscene interrompue (salle déchargée) : le HUD est dans Bootstrap, on le remet en état.
     private void OnDestroy()
     {
         Cleanup();
@@ -50,43 +51,37 @@ public class CSE_TutorialHud : CSE_Tutorial
 
     private void OnInteractionRequired()
     {
-        StartCoroutine(WaitForOpening());
+        StartCoroutine(AllowButtonNextFrame());
     }
 
-    private IEnumerator WaitForOpening()
+    private IEnumerator AllowButtonNextFrame()
     {
         // Le clic qui a fini le dialogue ne doit pas compter pour le bouton.
         yield return null;
 
-        if (item == HudItem.Book)
-        {
-            book = ServiceLocator.Get<Book>();
-            button = book.OpenButton;
-            book.OnBookOpened += OnOpened;
-        }
-        else
-        {
-            compass = ServiceLocator.Get<Compass>();
-            button = compass.OpenButton;
-            compass.OnCompassOpened += OnOpened;
-        }
+        book = ServiceLocator.Get<Book>();
+        compass = ServiceLocator.Get<Compass>();
+
+        bool wantsBook = item == HudItem.Book;
 
         // Déjà ouvert : rien à attendre, sinon le jeu resterait bloqué.
-        if ((book != null && book.IsOpen) || (compass != null && compass.IsOpen))
+        if (wantsBook ? book.IsOpen : compass.IsOpen)
         {
             OnOpened();
             yield break;
         }
 
-        buttonScale = button.transform.localScale;
+        if (wantsBook)
+            book.OnBookOpened += OnOpened;
+        else
+            compass.OnCompassOpened += OnOpened;
+
+        button = wantsBook ? book.OpenButton : compass.OpenButton;
         CutsceneDirector.SetUIPassthrough(button, true);
 
-        for (float time = 0f; button != null; time += Time.unscaledDeltaTime)
-        {
-            float wave = (1f - Mathf.Cos(time / pulseDuration * Mathf.PI * 2f)) * 0.5f;
-            button.transform.localScale = buttonScale * Mathf.Lerp(1f, pulseScale, wave);
-            yield return null;
-        }
+        otherImage = (wantsBook ? compass.OpenButton : book.OpenButton).GetComponent<Image>();
+        otherColor = otherImage.color;
+        otherImage.color = otherColor * dimmedColor;
     }
 
     private void OnOpened()
@@ -110,18 +105,14 @@ public class CSE_TutorialHud : CSE_Tutorial
         if (compass != null)
             compass.OnCompassOpened -= OnOpened;
 
-        if (button != null)
-        {
-            CutsceneDirector.SetUIPassthrough(button, false);
+        CutsceneDirector.SetUIPassthrough(button, false);
 
-            // Taille nulle = la pulsation n'avait pas commencé.
-            if (buttonScale != Vector3.zero)
-                button.transform.localScale = buttonScale;
-        }
+        if (otherImage != null)
+            otherImage.color = otherColor;
 
         book = null;
         compass = null;
         button = null;
-        buttonScale = Vector3.zero;
+        otherImage = null;
     }
 }
