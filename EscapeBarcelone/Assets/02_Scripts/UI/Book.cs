@@ -51,6 +51,9 @@ public class Book : MonoBehaviour
 
     public bool IsOpen => isOpen;
 
+    /// <summary>Bouton du HUD qui l'ouvre (mis en avant par un tuto).</summary>
+    public GameObject OpenButton => openButton;
+
     public event Action OnBookOpened;
     public event Action OnBookClosed;
 

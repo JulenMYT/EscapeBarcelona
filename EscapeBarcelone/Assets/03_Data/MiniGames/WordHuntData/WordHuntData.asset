@@ -12,6 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9ad5a596b98aea94199db34f9343e854, type: 3}
   m_Name: WordHuntData
   m_EditorClassIdentifier: Assembly-CSharp::WordHuntData
+  destinations:
+  - word: SAGRADAFAMILIA
+    sceneName: SagradaFamilia
+    condition:
+      requiredFlags: 
+      forbiddenFlags: 
+    dialogueBeforeTravel: {fileID: 11400000, guid: 1b0cfa0256346db469555e4f9f0b38a1, type: 2}
+    lockedDialogue: {fileID: 0}
+    flagOnTravel: 0
+  decoyWords: []
+  gridSize: {x: 15, y: 14}
+  allowDiagonal: 1
+  allowReversed: 0
   rows:
   - QWTRPLKSXCBVNDH
   - AZEFGHJALPOIUYT
@@ -27,12 +40,3 @@ MonoBehaviour:
   - WQAZERTLYUIOPLK
   - CVBNMASIFGHJKLP
   - TREWQXCABNMYUIO
-  destinations:
-  - word: SAGRADAFAMILIA
-    sceneName: SagradaFamilia
-    condition:
-      requiredFlags: []
-      forbiddenFlags: []
-    dialogueBeforeTravel: {fileID: 0}
-    lockedDialogue: {fileID: 0}
-    flagOnTravel: 0
