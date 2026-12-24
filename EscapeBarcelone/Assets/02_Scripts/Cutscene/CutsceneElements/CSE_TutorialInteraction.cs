@@ -5,6 +5,12 @@ public class CSE_TutorialInteraction : CSE_Tutorial
 {
     [SerializeField] private Interaction target;
 
+    public override string Summary => $"{base.Summary}, attend un clic sur {(target != null ? target.name : "?")}";
+
+    protected override int MaxWaitingLines => int.MaxValue;
+
+    public override string GetProblem() => base.GetProblem() ?? (target == null ? "aucun objet à cliquer (Target) renseigné." : null);
+
     // Cutscene interrompue (salle déchargée) : on ne laisse pas d'abonnement vers un objet détruit.
     private void OnDestroy()
     {
