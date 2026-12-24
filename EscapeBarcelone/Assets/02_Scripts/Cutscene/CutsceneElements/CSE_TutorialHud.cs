@@ -29,6 +29,10 @@ public class CSE_TutorialHud : CSE_Tutorial
     [Tooltip("Durée d'une pulsation (secondes). Plus grand = plus lent.")]
     [SerializeField] private float pulseDuration = 1.8f;
 
+    public override string Summary => $"{base.Summary}, attend l'ouverture {(item == HudItem.Book ? "du carnet" : "de la boussole")}";
+
+    protected override int MaxWaitingLines => 1;
+
     private Book book;
     private Compass compass;
     private GameObject button;

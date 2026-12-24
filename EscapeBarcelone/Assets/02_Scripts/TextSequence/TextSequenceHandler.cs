@@ -39,6 +39,14 @@ public abstract class TextSequenceHandler<T> : MonoBehaviour where T : Scriptabl
     /// <param name="onComplete">Appelé à la fin de CETTE séquence (même si elle a dû attendre son tour).</param>
     protected void StartSequence(T sequence, Action onComplete = null)
     {
+        // Champ oublié dans l'inspecteur : on prévient, et la suite se joue quand même.
+        if (sequence == null)
+        {
+            Debug.LogError($"{GetType().Name} : aucun {typeof(T).Name} à jouer (champ vide ?).", this);
+            onComplete?.Invoke();
+            return;
+        }
+
         if (currentSequence != null)
         {
             Debug.LogWarning($"{GetType().Name} : « {sequence.name} » demandé pendant « {currentSequence.name} », il sera joué juste après.", this);
