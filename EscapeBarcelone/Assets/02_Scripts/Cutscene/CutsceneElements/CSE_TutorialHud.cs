@@ -5,7 +5,7 @@ using UnityEngine.UI;
 /// <summary>
 /// Équivalent de CSE_TutorialInteraction pour le HUD : attend que le joueur ouvre le carnet
 /// ou la boussole avec son bouton. Même présentation que les autres tutos : écran assombri,
-/// seul le bouton demandé reste clair et cliquable.
+/// seul le bouton demandé reste clair et cliquable. Il pulse doucement pour attirer l'œil.
 /// La ligne du tuto doit avoir « Wait For Interaction » coché. À placer après le
 /// CSE_AddStoryFlag qui débloque l'objet : c'est lui qui fait apparaître le bouton.
 /// </summary>
@@ -24,9 +24,15 @@ public class CSE_TutorialHud : CSE_Tutorial
 
     [SerializeField] private HudItem item;
 
+    [Tooltip("Taille maximale du bouton pendant la pulsation (1 = pas de pulsation).")]
+    [SerializeField] private float pulseScale = 1.2f;
+    [Tooltip("Durée d'une pulsation (secondes). Plus grand = plus lent.")]
+    [SerializeField] private float pulseDuration = 1.8f;
+
     private Book book;
     private Compass compass;
     private GameObject button;
+    private Vector3 buttonScale;
     private Image otherImage;
     private Color otherColor;
 
@@ -82,6 +88,16 @@ public class CSE_TutorialHud : CSE_Tutorial
         otherImage = (wantsBook ? compass.OpenButton : book.OpenButton).GetComponent<Image>();
         otherColor = otherImage.color;
         otherImage.color = otherColor * dimmedColor;
+
+        buttonScale = button.transform.localScale;
+
+        // Jusqu'au clic : Cleanup arrête la coroutine et remet la taille d'origine.
+        for (float time = 0f; ; time += Time.unscaledDeltaTime)
+        {
+            float wave = (1f - Mathf.Cos(time / pulseDuration * Mathf.PI * 2f)) * 0.5f;
+            button.transform.localScale = buttonScale * Mathf.Lerp(1f, pulseScale, wave);
+            yield return null;
+        }
     }
 
     private void OnOpened()
@@ -107,12 +123,17 @@ public class CSE_TutorialHud : CSE_Tutorial
 
         CutsceneDirector.SetUIPassthrough(button, false);
 
+        // Taille nulle = la pulsation n'avait pas commencé.
+        if (button != null && buttonScale != Vector3.zero)
+            button.transform.localScale = buttonScale;
+
         if (otherImage != null)
             otherImage.color = otherColor;
 
         book = null;
         compass = null;
         button = null;
+        buttonScale = Vector3.zero;
         otherImage = null;
     }
 }
