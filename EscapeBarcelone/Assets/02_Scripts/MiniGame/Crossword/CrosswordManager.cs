@@ -123,6 +123,26 @@ public class CrosswordManager : MiniGame
         TriggerGameCompleted();
     }
 
+#if UNITY_EDITOR
+    /// <summary>Outil de test (menu Tools) : remplit tout et finit le mini-jeu.</summary>
+    public void FinishForTest()
+    {
+        if (!initialized || isCompleted)
+            return;
+
+        // Grille déjà finie par le joueur : les cases du mot final existent déjà.
+        if (!crosswordView.solved)
+        {
+            crosswordView.Solve();
+            crosswordFinalAnswer.CreateAnswer(crosswordData);
+        }
+
+        crosswordFinalAnswer.Solve();
+        RefreshCompletedDefinitions();
+        CompleteGame();
+    }
+#endif
+
     // ───────────────────────── Sauvegarde ─────────────────────────
 
     private void InitializeCrosswordState()
