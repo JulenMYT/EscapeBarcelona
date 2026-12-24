@@ -4,7 +4,8 @@ using UnityEngine;
 
 /// <summary>
 /// La boussole : le joueur sélectionne un lieu dans la grille (comme une recherche de mots)
-/// pour s'y « téléporter ». Lieu reconnu → entrées bloquées, boussole fermée, dialogue
+/// pour s'y « téléporter ». Lieu reconnu → le bouton du haut s'allume ; quand le joueur appuie
+/// dessus : entrées bloquées, boussole fermée, dialogue
 /// optionnel, puis changement de scène.
 /// </summary>
 public class WordHuntManager : MonoBehaviour
@@ -12,14 +13,19 @@ public class WordHuntManager : MonoBehaviour
     [SerializeField] private WordHuntData data;
     [SerializeField] private WordHuntView view;
 
-    [Tooltip("Temps pendant lequel la sélection reste affichée avant le départ (secondes).")]
+    [Tooltip("Temps pendant lequel le bouton reste enfoncé avant le départ (secondes).")]
     [SerializeField] private float delayBeforeTravel = 0.3f;
 
     private bool isTravelling;
 
+    // Lieu trouvé, en attente du bouton du haut.
+    private CompassDestination selectedDestination;
+
     private void OnEnable()
     {
         view.SelectionEnded += HandleSelectionEnded;
+        view.SelectionStarted += ForgetDestination;
+        view.TravelPressed += HandleTravelPressed;
     }
 
     private void Start()
@@ -30,6 +36,9 @@ public class WordHuntManager : MonoBehaviour
     private void OnDisable()
     {
         view.SelectionEnded -= HandleSelectionEnded;
+        view.SelectionStarted -= ForgetDestination;
+        view.TravelPressed -= HandleTravelPressed;
+        ForgetDestination();
     }
 
     private void HandleSelectionEnded(Vector2Int start, Vector2Int end, Vector2Int direction)
@@ -46,7 +55,18 @@ public class WordHuntManager : MonoBehaviour
             return;
         }
 
-        StartCoroutine(Travel(destination));
+        selectedDestination = destination;
+        view.PlayFound(destination.word);
+    }
+
+    private void ForgetDestination() => selectedDestination = null;
+
+    private void HandleTravelPressed()
+    {
+        if (isTravelling || selectedDestination == null)
+            return;
+
+        StartCoroutine(Travel(selectedDestination));
     }
 
     private string ReadWord(Vector2Int start, Vector2Int end, Vector2Int direction)
@@ -90,9 +110,9 @@ public class WordHuntManager : MonoBehaviour
         CutsceneDirector director = CutsceneDirector.Instance;
         director.Hold(this);
 
-        yield return view.PlayFound(destination.word);
+        view.PressTravelButton();
 
-        // On laisse le joueur voir sa sélection un instant.
+        // On laisse le joueur voir le bouton s'enfoncer.
         yield return new WaitForSecondsRealtime(delayBeforeTravel);
 
         bool allowed = destination.condition == null || destination.condition.IsMet();

@@ -11,6 +11,8 @@ using UnityEngine;
 /// au fil de l'histoire). On tourne les pages avec les boutons Précédent / Suivant, une ou
 /// deux pages à la fois (« Pages Per Spread »). Le carnet se rouvre là où on l'a laissé.
 ///
+/// COUVERTURE : à la première ouverture, on voit le carnet fermé (« Cover ») jusqu'à OpenCover.
+///
 /// ÉLÉMENTS CLIQUABLES : un objet d'une page avec un BookLink ouvre quelque chose dans la
 /// salle courante (voir BookLink / BookLinkTarget) ; avec un BookZoom, il ouvre en gros plan
 /// une fiche du carnet lui-même. Dans les deux cas, le carnet se cache pendant le gros plan
@@ -31,6 +33,14 @@ public class Book : MonoBehaviour
     [SerializeField] private GameObject openButton;
     [SerializeField] private GameObject closeButton;
 
+    [Header("Couverture (première ouverture)")]
+    [Tooltip("Optionnel : le carnet fermé, montré la première fois à la place des pages.")]
+    [SerializeField] private GameObject cover;
+    [Tooltip("Fond du carnet ouvert, caché tant que la couverture est fermée.")]
+    [SerializeField] private GameObject openedBook;
+    [Tooltip("Parent des pages, caché tant que la couverture est fermée.")]
+    [SerializeField] private GameObject pagesRoot;
+
     [Header("Pages")]
     [SerializeField] private List<PageEntry> pages = new();
 
@@ -45,6 +55,9 @@ public class Book : MonoBehaviour
     [SerializeField] private TMP_Text pageNumberText;
 
     private bool isOpen = false;
+
+    // La couverture ne se montre qu'à la première ouverture.
+    private bool isCoverOpened;
 
     // Index (dans la liste des pages débloquées) de la première page affichée.
     private int firstVisiblePage;
@@ -163,6 +176,8 @@ public class Book : MonoBehaviour
     /// <summary>Ouvre le carnet directement sur cette page (si elle est débloquée).</summary>
     public void OpenAtPage(GameObject page)
     {
+        isCoverOpened = true;
+
         int index = UnlockedPages().IndexOf(page);
 
         if (index >= 0)
@@ -187,8 +202,41 @@ public class Book : MonoBehaviour
         return unlocked;
     }
 
+    /// <summary>Ouvre la couverture : les pages apparaissent (bouton de la couverture ou CSE_OpenBookCover).</summary>
+    public void OpenCover()
+    {
+        isCoverOpened = true;
+
+        if (isOpen)
+            ShowPages();
+    }
+
+    /// <summary>Montre la couverture à la place des pages. Renvoie false si elle est déjà ouverte.</summary>
+    private bool ShowCover()
+    {
+        if (cover == null)
+            return false;
+
+        bool isClosed = !isCoverOpened;
+
+        cover.SetActive(isClosed);
+        openedBook.SetActive(!isClosed);
+        pagesRoot.SetActive(!isClosed);
+
+        if (isClosed)
+        {
+            previousButton.SetActive(false);
+            nextButton.SetActive(false);
+        }
+
+        return isClosed;
+    }
+
     private void ShowPages()
     {
+        if (ShowCover())
+            return;
+
         List<GameObject> unlocked = UnlockedPages();
 
         // Toujours sur le début d'une double page, et jamais hors des pages débloquées.
