@@ -794,6 +794,8 @@ MonoBehaviour:
   duration: 0
   tutorial: {fileID: 11400000, guid: 550ad76add6d17d4eb473b474899fe0c, type: 2}
   item: 0
+  pulseScale: 1.2
+  pulseDuration: 1.8
 --- !u!1 &539048203
 GameObject:
   m_ObjectHideFlags: 0
@@ -1218,6 +1220,9 @@ GameObject:
   - component: {fileID: 703710783}
   - component: {fileID: 703710782}
   - component: {fileID: 703710781}
+  - component: {fileID: 703710788}
+  - component: {fileID: 703710787}
+  - component: {fileID: 703710786}
   - component: {fileID: 703710780}
   - component: {fileID: 703710785}
   m_Layer: 0
@@ -1308,6 +1313,46 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CSE_AddStoryFlag
   duration: 0
   flag: 6
+--- !u!114 &703710786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703710779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e907ef0bd80343649bf6dd9452b8cfca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CSE_Wait
+  duration: 1
+--- !u!114 &703710787
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703710779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ff2a0a3179e187f47af7eb2005e9751a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CSE_OpenBookCover
+  duration: 0
+--- !u!114 &703710788
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 703710779}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 718c422eb1e06b94786d4ff9adf274b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CSE_Dialogue
+  duration: 0
+  dialogue: {fileID: 11400000, guid: 62a1337afe96c7446a73d1723ae58ffb, type: 2}
 --- !u!1 &706391857
 GameObject:
   m_ObjectHideFlags: 0
@@ -2697,6 +2742,8 @@ MonoBehaviour:
   duration: 0
   tutorial: {fileID: 11400000, guid: 3bb8b273331bad04ea6edc56e9f684e0, type: 2}
   item: 1
+  pulseScale: 1.2
+  pulseDuration: 1.8
 --- !u!114 &2042554145
 MonoBehaviour:
   m_ObjectHideFlags: 0
