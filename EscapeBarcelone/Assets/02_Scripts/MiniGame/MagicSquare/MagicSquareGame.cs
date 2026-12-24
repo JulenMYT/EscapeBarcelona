@@ -20,6 +20,9 @@ public class MagicSquareGame : MiniGame
     [Tooltip("Distance maximale (locale) entre une pierre lâchée et une case.")]
     [SerializeField] private float snapDistance = 0.8f;
 
+    [Tooltip("Indice donné la première fois que le carré est plein mais faux. Optionnel.")]
+    [SerializeField] private Dialogue wrongDialogue;
+
     [Header("Retour visuel")]
     [SerializeField] private Color wrongColor = new(0.85f, 0.25f, 0.15f);
     [SerializeField] private Color solvedColor = new(1f, 0.83f, 0.45f);
@@ -28,6 +31,7 @@ public class MagicSquareGame : MiniGame
     private MagicStone[] placed;
     private bool isSolved;
     private bool isHolding;
+    private bool hintGiven;
     private Coroutine wrongRoutine;
 
     private void Awake()
@@ -46,15 +50,12 @@ public class MagicSquareGame : MiniGame
         base.OnDisable();
 
         wrongRoutine = null;
+
         if (!isSolved)
             TintAll(Color.white, 0f);
 
-        // Salle déchargée pendant l'animation de réussite : on ne laisse pas le jeu bloqué.
-        if (isHolding)
-        {
-            isHolding = false;
-            CutsceneDirector.Instance?.Release(this);
-        }
+        // Salle déchargée pendant une animation : on ne laisse pas le jeu bloqué.
+        Release();
     }
 
     public bool CanPlay(GameObject stone)
@@ -140,6 +141,12 @@ public class MagicSquareGame : MiniGame
 
     private IEnumerator WrongRoutine()
     {
+        bool giveHint = wrongDialogue != null && !hintGiven;
+
+        // Le joueur attend la réplique : il ne peut pas reprendre une pierre avant.
+        if (giveHint)
+            Hold();
+
         for (float time = 0f; time < feedbackDuration; time += Time.unscaledDeltaTime)
         {
             TintAll(wrongColor, Mathf.Sin(time / feedbackDuration * Mathf.PI));
@@ -148,13 +155,18 @@ public class MagicSquareGame : MiniGame
 
         TintAll(wrongColor, 0f);
         wrongRoutine = null;
+
+        if (!giveHint)
+            yield break;
+
+        hintGiven = true;
+        ServiceLocator.Get<DialogueHandler>().StartDialogue(wrongDialogue, Release);
     }
 
     private IEnumerator SolvedRoutine()
     {
         // Plus aucune entrée jusqu'à la cutscene.
-        isHolding = true;
-        CutsceneDirector.Instance.Hold(this);
+        Hold();
 
         for (float time = 0f; time < feedbackDuration; time += Time.unscaledDeltaTime)
         {
@@ -166,9 +178,22 @@ public class MagicSquareGame : MiniGame
         yield return new WaitForSecondsRealtime(0.4f);
 
         TriggerGameCompleted();
+        Release();
+    }
+
+    private void Hold()
+    {
+        isHolding = true;
+        CutsceneDirector.Instance.Hold(this);
+    }
+
+    private void Release()
+    {
+        if (!isHolding)
+            return;
 
         isHolding = false;
-        CutsceneDirector.Instance.Release(this);
+        CutsceneDirector.Instance?.Release(this);
     }
 
     /// <summary>Retour dans la salle après la réussite : le carré est déjà refait.</summary>
