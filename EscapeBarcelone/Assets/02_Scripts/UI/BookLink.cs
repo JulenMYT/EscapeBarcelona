@@ -27,6 +27,9 @@ public class BookLink : MonoBehaviour
              "Vide = l'élément est simplement grisé.")]
     [SerializeField] private Dialogue unavailableDialogue;
 
+    [Tooltip("Optionnel : objet qui invite à cliquer (ex. bouton « Completar »), caché quand l'élément ne sert pas ici.")]
+    [SerializeField] private GameObject clickHint;
+
     private Button button;
     private Book book;
 
@@ -70,5 +73,8 @@ public class BookLink : MonoBehaviour
     {
         // Avec un dialogue d'explication, l'élément reste cliquable pour pouvoir le jouer.
         button.interactable = IsAvailable || unavailableDialogue != null;
+
+        if (clickHint != null)
+            clickHint.SetActive(button.interactable);
     }
 }
