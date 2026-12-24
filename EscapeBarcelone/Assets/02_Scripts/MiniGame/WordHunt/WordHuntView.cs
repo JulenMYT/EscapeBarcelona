@@ -10,11 +10,25 @@ public class WordHuntView : MonoBehaviour
 {
     public event Action<Vector2Int, Vector2Int, Vector2Int> SelectionEnded;
 
+    /// <summary>Le joueur commence une nouvelle sélection : le mot précédent est oublié.</summary>
+    public event Action SelectionStarted;
+
+    /// <summary>Le joueur appuie sur le bouton du haut de la boussole.</summary>
+    public event Action TravelPressed;
+
     [SerializeField] private GridLayoutGroup grid;
     [SerializeField] private WordHuntCell cellPrefab;
     [SerializeField] private RectTransform selectionVisual;
 
     [SerializeField] private InputActionReference pointerAction;
+
+    [Header("Boussole")]
+    [Tooltip("La boussole vue de face, montrée à la première ouverture. Un clic la retourne.")]
+    [SerializeField] private Button front;
+    [Tooltip("Le dos de la boussole, avec la grille.")]
+    [SerializeField] private GameObject back;
+    [Tooltip("Bouton du haut : s'allume quand un lieu est trouvé, et lance le voyage.")]
+    [SerializeField] private Button travelButton;
 
     [Header("Présentation")]
     [Tooltip("Tout le panneau, sans le bouton fermer.")]
@@ -42,9 +56,20 @@ public class WordHuntView : MonoBehaviour
     private Image selectionImage;
     private Coroutine animationRoutine;
 
+    private RectTransform travelButtonRect;
+    private Vector2 travelButtonPosition;
+
     private void Awake()
     {
         selectionImage = selectionVisual.GetComponent<Image>();
+
+        front.onClick.AddListener(Flip);
+        travelButton.onClick.AddListener(() => TravelPressed?.Invoke());
+        travelButtonRect = (RectTransform)travelButton.transform;
+        travelButtonPosition = travelButtonRect.anchoredPosition;
+
+        // Ensuite, la boussole se rouvre directement du côté de la grille.
+        ShowFront(true);
         HideSelection();
     }
 
@@ -108,6 +133,8 @@ public class WordHuntView : MonoBehaviour
     private void HandlePointerDown(Vector2Int position)
     {
         StopAnimation();
+        SetTravelReady(false);
+        SelectionStarted?.Invoke();
 
         firstPosition = position;
         currentPosition = position;
@@ -211,6 +238,7 @@ public class WordHuntView : MonoBehaviour
     /// <summary>Masque la barre de sélection (sélection invalide, ou après un départ).</summary>
     public void HideSelection()
     {
+        SetTravelReady(false);
         selectionVisual.gameObject.SetActive(false);
         selectedWordText.text = string.Empty;
         ClearSelectedCells();
@@ -228,9 +256,15 @@ public class WordHuntView : MonoBehaviour
             PlayAnimation(WrongRoutine());
     }
 
-    /// <summary>Lieu trouvé : la barre verdit et les lettres sautent une à une.
+    /// <summary>Lieu trouvé : la barre verdit, les lettres sautent une à une et le bouton du haut s'allume.
     /// Le mot s'affiche à l'endroit, même s'il a été tracé à l'envers.</summary>
-    public IEnumerator PlayFound(string word)
+    public void PlayFound(string word)
+    {
+        PlayAnimation(FoundRoutine(word));
+        SetTravelReady(true);
+    }
+
+    private IEnumerator FoundRoutine(string word)
     {
         StopAnimation();
         selectedWordText.text = word;
@@ -270,8 +304,58 @@ public class WordHuntView : MonoBehaviour
         animationRoutine = null;
     }
 
+    // Demi-tour sur elle-même : la face s'amincit, puis le dos apparaît avec ses lettres.
+    private void Flip() => PlayAnimation(FlipRoutine());
+
+    private IEnumerator FlipRoutine()
+    {
+        const float halfDuration = 0.18f;
+
+        for (float time = 0f; time < halfDuration; time += Time.unscaledDeltaTime)
+        {
+            panel.localScale = new Vector3(1f - time / halfDuration, 1f, 1f);
+            yield return null;
+        }
+
+        ShowFront(false);
+
+        foreach (WordHuntCell cell in cells.Values)
+            cell.LetterScale = 0f;
+
+        for (float time = 0f; time < halfDuration; time += Time.unscaledDeltaTime)
+        {
+            panel.localScale = new Vector3(time / halfDuration, 1f, 1f);
+            yield return null;
+        }
+
+        // Déroulé ici même : arrêter le demi-tour arrête aussi l'apparition des lettres.
+        IEnumerator letters = OpenRoutine(1f);
+
+        while (letters.MoveNext())
+            yield return letters.Current;
+    }
+
+    private void ShowFront(bool isFront)
+    {
+        front.gameObject.SetActive(isFront);
+        back.SetActive(!isFront);
+    }
+
+    private void SetTravelReady(bool isReady)
+    {
+        travelButton.interactable = isReady;
+        travelButtonRect.anchoredPosition = travelButtonPosition;
+    }
+
+    /// <summary>Le bouton du haut s'enfonce et le reste jusqu'à la fin de la sélection.</summary>
+    public void PressTravelButton()
+    {
+        travelButton.interactable = false;
+        travelButtonRect.anchoredPosition = travelButtonPosition + Vector2.down * 16f;
+    }
+
     /// <summary>Le panneau grandit, puis les lettres apparaissent en diagonale.</summary>
-    private IEnumerator OpenRoutine()
+    private IEnumerator OpenRoutine(float startScale = 0.92f)
     {
         const float letterDuration = 0.18f;
         const float letterDelay = 0.012f;
@@ -279,7 +363,7 @@ public class WordHuntView : MonoBehaviour
 
         for (float time = 0f; time < duration; time += Time.unscaledDeltaTime)
         {
-            panel.localScale = Vector3.one * Mathf.Lerp(0.92f, 1f, EaseOut(time / 0.15f));
+            panel.localScale = Vector3.one * Mathf.Lerp(startScale, 1f, EaseOut(time / 0.15f));
 
             foreach (KeyValuePair<Vector2Int, WordHuntCell> pair in cells)
                 pair.Value.LetterScale = EaseOut((time - (pair.Key.x + pair.Key.y) * letterDelay) / letterDuration);
